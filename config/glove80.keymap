@@ -12,11 +12,13 @@
 #include <dt-bindings/zmk/rgb.h>
 
 // layers
-#define BASE 0
-#define NUM  1
-#define NAV  2
-#define SYM  3
-#define FUN  4
+#define BASE       0
+#define LINUX      1
+#define NUM        2
+#define NAV        3
+#define SYM        4
+#define FUN        5
+#define MODS_LINUX 6
 
 // HYPER AND MEH
 #define HYPER LG(LA(LS(LCTRL)))
@@ -63,6 +65,22 @@
         };
     };
 
+    conditional_layers {
+        compatible = "zmk,conditional-layers";
+        linux_num {
+            if-layers = <LINUX NUM>;
+            then-layer = <MODS_LINUX>;
+        };
+        linux_nav {
+            if-layers = <LINUX NAV>;
+            then-layer = <MODS_LINUX>;
+        };
+        linux_fun {
+            if-layers = <LINUX FUN>;
+            then-layer = <MODS_LINUX>;
+        };
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
@@ -76,6 +94,19 @@
                 &trans    &mt LCTRL A    &mt LALT R    &mt LGUI S     &mt LSHFT T    &kp G                                                                                          &kp M     &mt RSHFT N    &mt RGUI E                   &mt RALT I    &mt RCTRL O    &trans
                 &trans    &kp Z          &kp X         &mt MEH C      &kp D          &kp V     &trans         &trans           &trans         &trans     &trans          &trans     &kp K     &kp H          &lt_meh_comma_colon MEH 0    &dot_semi     &kp MINUS      &trans
                 &trans    &trans         &trans        &trans         &trans                   &lt NUM ESC    &lt NAV SPACE    &lt FUN TAB    &kp RET    &lt SYM BSPC    &kp FSLH             &trans         &trans                       &trans        &trans         &trans
+            >;
+        };
+
+        linux_layer {
+            label= "LINUX";
+
+            bindings = <
+                &trans    &trans        &trans    &trans         &trans                                                                                 &trans    &trans         &trans    &trans        &trans
+                &trans    &trans        &trans    &trans         &trans    &trans                                                             &trans    &trans    &trans         &trans    &trans        &trans
+                &trans    &trans        &trans    &trans         &trans    &trans                                                             &trans    &trans    &trans         &trans    &trans        &trans
+                &trans    &mt LGUI A    &trans    &mt LCTRL S    &trans    &trans                                                             &trans    &trans    &mt RCTRL E    &trans    &mt RGUI O    &trans
+                &trans    &trans        &trans    &trans         &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans &trans    &trans    &trans         &trans    &trans        &trans
+                &trans    &trans        &trans    &trans         &trans              &trans    &trans    &trans    &trans    &trans    &trans           &trans    &trans         &trans    &trans        &trans
             >;
         };
         
@@ -122,12 +153,25 @@
             label= "FUN";
 
             bindings = <
-                &trans    &trans       &trans      &trans      &trans                                                                                               &trans    &trans    &trans    &trans     &trans
-                &trans    &trans       &trans      &trans      &trans       &trans                                                                        &trans    &trans    &trans    &trans    &trans     &trans
-                &trans    &trans       &kp HYPER   &trans      &trans       &trans                                                                        &trans    &kp F7    &kp F8    &kp F9    &kp F10    &trans
-                &trans    &kp LCTRL    &kp LALT    &kp LGUI    &kp LSHFT    &trans                                                                        &trans    &kp F4    &kp F5    &kp F6    &kp F11    &trans
-                &trans    &trans       &kp MEH     &trans      &trans       &trans    &trans    &trans       &trans     &trans     &trans     &trans      &trans    &kp F1    &kp F2    &kp F3    &kp F12    &trans
-                &trans    &trans       &trans      &trans      &trans                 &kp ESC   &kp SPACE    &trans     &kp RET    &kp BSPC   &kp FSLH              &trans    &trans    &trans    &trans     &trans
+                &trans    &trans        &trans      &trans      &trans                                                                                               &trans    &trans    &trans    &trans     &trans
+                &trans    &trans        &trans      &trans      &trans       &trans                                                                        &trans    &trans    &trans    &trans    &trans     &trans
+                &trans    &tog LINUX    &kp HYPER   &trans      &trans       &trans                                                                        &trans    &kp F7    &kp F8    &kp F9    &kp F10    &trans
+                &trans    &kp LCTRL     &kp LALT    &kp LGUI    &kp LSHFT    &trans                                                                        &trans    &kp F4    &kp F5    &kp F6    &kp F11    &trans
+                &trans    &trans        &kp MEH     &trans      &trans       &trans    &trans    &trans       &trans     &trans     &trans     &trans      &trans    &kp F1    &kp F2    &kp F3    &kp F12    &trans
+                &trans    &trans        &trans      &trans      &trans                 &kp ESC   &kp SPACE    &trans     &kp RET    &kp BSPC   &kp FSLH              &trans    &trans    &trans    &trans     &trans
+            >;
+        };
+
+        mods_linux_layer {
+            label= "MODS_LINUX";
+
+            bindings = <
+                &trans    &trans      &trans    &trans       &trans                                                                   &trans    &trans    &trans    &trans    &trans
+                &trans    &trans      &trans    &trans       &trans    &trans                                               &trans    &trans    &trans    &trans    &trans    &trans
+                &trans    &trans      &trans    &trans       &trans    &trans                                               &trans    &trans    &trans    &trans    &trans    &trans
+                &trans    &kp LGUI    &trans    &kp LCTRL    &trans    &trans                                               &trans    &trans    &trans    &trans    &trans    &trans
+                &trans    &trans      &trans    &trans       &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans    &trans
+                &trans    &trans      &trans    &trans       &trans              &trans    &trans    &trans    &trans    &trans    &trans              &trans    &trans    &trans    &trans    &trans
             >;
         };
     };
